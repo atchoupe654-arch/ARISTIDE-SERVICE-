@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aristide Service - Création de Sites Web</title>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+
+        .active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Page 1 - Accueil */
+        #page1 {
+            background: url('A1.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            position: relative;
+        }
+
+        #page1::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        #page1 .content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .welcome-text {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 2s ease, glow 2s infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); }
+            to { text-shadow: 2px 2px 20px rgba(255, 215, 0, 0.8); }
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff8a00, #e52e71);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Page 2 - Services */
+        #page2 {
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff80, #00ffff, #0080ff, #8000ff, #ff0080);
+            background-size: 1800% 1800%;
+            animation: rainbow 15s ease infinite;
+            color: white;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        .metal-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            line-height: 1.5;
+        }
+
+        .price-table {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .price-table h2 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-type {
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .price-amount {
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-link {
+            color: #25D366;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .whatsapp-link:hover {
+            text-decoration: underline;
+        }
+
+        .email-link {
+            color: #ff9800;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+        }
+
+        .request-button {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        .request-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Page 3 - Confirmation */
+        #page3 {
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff80, #00ffff, #0080ff, #8000ff, #ff0080);
+            background-size: 1800% 1800%;
+            animation: rainbow 15s ease infinite;
+            color: white;
+        }
+
+        .confirmation-text {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            max-width: 700px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #2196F3, #21CBF3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2.5rem;
+            }
+            
+            .metal-text {
+                font-size: 1.5rem;
+            }
+            
+            .confirmation-text {
+                font-size: 2.2rem;
+            }
+            
+            .price-table, .contact-info {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1 - Accueil -->
+    <div id="page1" class="page active">
+        <div class="content">
+            <h1 class="welcome-text">BIENVENUE SUR ARISTIDE SERVICE.COM</h1>
+            <button class="cta-button" onclick="showPage('page2')">DÉCOUVREZ NOS PRODUITS</button>
+        </div>
+    </div>
+
+    <!-- Page 2 - Services -->
+    <div id="page2" class="page">
+        <h2 class="metal-text">LE SITE ARISTIDE.COM VOUS PERMET D'AVOIR VOTRE SITE WEB PEU IMPORTE QUEL TYPE, QUE CE SOIT UN SITE WEB DIGITAL ET AUTRES VOUS ÊTES AU BON ENDROIT AVEC DES PRIX PROMOTIONNELS ALORS PROFITEZ DU MOUVEMENT CAR CETTE OFFRE EST LIMITÉE</h2>
+        
+        <div class="price-table">
+            <h2>Nos Tarifs</h2>
+            <div class="price-row">
+                <div class="price-type">Site Web Digital Commercial</div>
+                <div class="price-amount">100 000 FCFA</div>
+            </div>
+            <div class="price-row">
+                <div class="price-type">Site Web Professionnel avec fonctionnalités avancées et sécurité</div>
+                <div class="price-amount">250 000 FCFA</div>
+            </div>
+        </div>
+        
+        <div class="contact-info">
+            <p>Contactez-nous :</p>
+            <p><a href="https://wa.me/22871196528" class="whatsapp-link" target="_blank">+228 71 19 65 28 (WhatsApp)</a></p>
+            <p><a href="mailto:atchoupe654@gmail.com" class="email-link">atchoupe654@gmail.com</a></p>
+        </div>
+        
+        <button class="request-button" onclick="showPage('page3')">ENVOYER VOTRE DEMANDE</button>
+        <button class="back-button" onclick="showPage('page1')" style="margin-top: 15px;">Retour à l'accueil</button>
+    </div>
+
+    <!-- Page 3 - Confirmation -->
+    <div id="page3" class="page">
+        <h1 class="confirmation-text">FÉLICITATIONS !</h1>
+        <p class="message">Votre demande a été envoyée avec succès. Veuillez patienter pendant que nous traitons votre demande. Vous recevrez bientôt un message de confirmation final.</p>
+        <button class="back-button" onclick="showPage('page2')">Retour aux services</button>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Afficher la page demandée
+            document.getElementById(pageId).classList.add('active');
+            
+            // Faire défiler vers le haut de la page
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
